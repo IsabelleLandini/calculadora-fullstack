@@ -6,6 +6,7 @@ class Operation(str, Enum):
     SUBTRACAO = "subtracao"
     MULTIPLICACAO = "multiplicacao"
     DIVISAO = "divisao"
+    PORCENTAGEM = "porcentagem"
 
 class CalculationCreate(BaseModel):
     numero1: float

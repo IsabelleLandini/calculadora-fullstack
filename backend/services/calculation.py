@@ -15,4 +15,7 @@ def calculate(numero1: float, numero2: float, operacao: Operation) -> float:
             raise ValueError("Não é possível dividir por zero.")
 
         return numero1 / numero2
+
+    elif operacao == Operation.PORCENTAGEM:
+        return numero1 * numero2 / 100
     
