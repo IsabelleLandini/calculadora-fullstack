@@ -6,6 +6,9 @@ venv/
 .env
 *.db
 
+# Poetry
+poetry.toml
+
 # Node
 node_modules/
 dist/
