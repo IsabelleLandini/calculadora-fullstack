@@ -3,6 +3,7 @@ from routers.home import router as home_router
 
 from database import Base, engine
 from models import calculation
+from routers.calculation import router as calculation_router
 
 app = FastAPI(
     title="Calculadora API",
@@ -13,3 +14,5 @@ app = FastAPI(
 Base.metadata.create_all(bind=engine)
 
 app.include_router(home_router)
+
+app.include_router(calculation_router)
