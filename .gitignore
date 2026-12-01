@@ -20,3 +20,8 @@ dist/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Variáveis de ambiente locais
+.env
+.env.local
+.env.*.local
