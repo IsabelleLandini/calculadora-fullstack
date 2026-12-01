@@ -28,3 +28,4 @@ def get_calculations(db: Session):
         .order_by(Calculation.data_criacao.desc(), Calculation.id.desc())
         .all()
     )
+

@@ -1,6 +1,53 @@
-import { useState } from 'react'
-import type { Operator, HistoryItem } from '../types/calculator'
+import { useState, useEffect } from 'react'
+import type {
+  ApiOperation,
+  CalculationResponse,
+  HistoryItem,
+  Operator,
+} from '../types/calculator'
 import { calculate, formatNumber } from '../utils/calculator'
+import {
+  createCalculation,
+  fetchCalculations,
+  mapOperatorToApi,
+} from '../services/api'
+
+// Converter operações da API para símbolos da calculadora
+const API_TO_SYMBOL: Record<ApiOperation, string> = {
+  soma: '+',
+  subtracao: '−',
+  multiplicacao: '×',
+  divisao: '÷',
+  porcentagem: '%',
+}
+
+// Formatar data para o padrão brasileiro
+function formatDatePtBr(isoDate: string): string {
+  const date = new Date(isoDate)
+
+  if (Number.isNaN(date.getTime())) return ''
+
+  return date.toLocaleString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
+// Converter resposta da API para o formato da interface
+function mapApiToHistoryItem(
+  item: CalculationResponse
+): HistoryItem {
+  const symbol = API_TO_SYMBOL[item.operacao]
+
+  return {
+    id: item.id,
+    expression: `${formatNumber(item.numero1)} ${symbol} ${formatNumber(item.numero2)}`,
+    result: formatNumber(item.resultado),
+    dataCriacao: formatDatePtBr(item.data_criacao),
+  }
+}
 
 export function useCalculator() {
     // Estados da calculadora
@@ -13,6 +60,21 @@ export function useCalculator() {
     const [expression, setExpression] = useState('')
     const [history, setHistory] = useState<HistoryItem[]>([])
     const [showHistory, setShowHistory] = useState(false)
+
+    // Carregar histórico do backend ao abrir a aplicação
+    useEffect(() => {
+    async function loadHistory() {
+        try {
+        const calculations = await fetchCalculations()
+
+        setHistory(calculations.map(mapApiToHistoryItem))
+        } catch (error) {
+        console.error('Erro ao carregar histórico:', error)
+        }
+    }
+
+    loadHistory()
+    }, [])
 
     // Entrada de números
     const handleNumber = (number: string) => {
@@ -63,7 +125,7 @@ export function useCalculator() {
     }
 
     // Execução do cálculo
-    const handleEquals = () => {
+    const handleEquals = async () => {
         if (operator === null || previousValue === null) return
 
         const currentValue = parseFloat(display)
@@ -82,11 +144,26 @@ export function useCalculator() {
         setOperator(null)
         setShouldResetDisplay(true)
 
-        if (formatted !== 'Erro') {
-        setHistory((prev) => [
-            { expression: fullExpression, result: formatted },
+        if (formatted === 'Erro') return
+
+        try {
+            const savedCalculation = await createCalculation({
+            numero1: previousValue,
+            numero2: currentValue,
+            operacao: mapOperatorToApi(operator),
+            })
+
+            setHistory((prev) => [
+            {
+                id: savedCalculation.id,
+                expression: fullExpression,
+                result: formatted,
+                dataCriacao: formatDatePtBr(savedCalculation.data_criacao),
+            },
             ...prev,
-        ])
+            ])
+        } catch (error) {
+            console.error('Erro ao salvar cálculo:', error)
         }
     }
 
