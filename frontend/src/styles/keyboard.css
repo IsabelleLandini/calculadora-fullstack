@@ -1,0 +1,48 @@
+/* Teclado */
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.keyboard button {
+  width: 100%;
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background-color: #e2e3e5;
+  color: #252525;
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Primeira linha: funções auxiliares */
+.keyboard button:nth-child(-n+3) {
+  background-color: #c9cbd0;
+  color: #252525;
+}
+
+/* Coluna de operações */
+.keyboard button:nth-child(4n) {
+  background-color: #6B4E9B;
+  color: #ffffff;
+}
+
+.keyboard button:hover {
+  filter: brightness(0.92);
+}
+
+.keyboard button:active {
+  transform: scale(0.95);
+}
+
+.keyboard button:focus-visible {
+  outline: 2px solid #6B4E9B;
+  outline-offset: 3px;
+}

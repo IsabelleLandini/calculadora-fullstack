@@ -1,0 +1,27 @@
+/* Visor */
+.display {
+  width: 100%;
+  min-height: 110px;
+  padding: 16px;
+  margin-top: 24px;
+  border-radius: 12px;
+  background-color: #20252b;
+  color: #e7f4e8;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.display-expression {
+  color: #aab4b9;
+  font-size: 16px;
+}
+
+.display-result {
+  font-size: 36px;
+  font-weight: bold;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

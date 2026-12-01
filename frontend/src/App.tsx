@@ -1,4 +1,4 @@
-import './App.css'
+
 import { History } from 'lucide-react'
 import { useCalculator } from './hooks/useCalculator'
 import Display from './components/Display'
