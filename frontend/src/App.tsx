@@ -4,6 +4,7 @@ import { useCalculator } from './hooks/useCalculator'
 import Display from './components/Display'
 import Keyboard from './components/Keyboard'
 import HistoryPanel from './components/HistoryPanel'
+import { useEffect } from 'react'
 
 function App() {
   const {
@@ -17,6 +18,51 @@ function App() {
     setShowHistory,
     handleButtonClick,
   } = useCalculator()
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      
+      const target = event.target as HTMLElement
+
+      if (
+        target.isContentEditable ||
+        ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+      ) {
+        return
+      }
+
+      if (event.ctrlKey || event.altKey || event.metaKey) return
+
+      const keyMap: Record<string, string> = {
+        '.': '.',
+        ',': '.',
+        '+': '+',
+        '-': '−',
+        '*': '×',
+        '/': '÷',
+        Enter: '=',
+        '=': '=',
+        Backspace: '⌫',
+        Escape: 'C',
+        '%': '%',
+      }
+
+      const button = /^[0-9]$/.test(event.key)
+        ? event.key
+        : keyMap[event.key]
+
+      if (!button) return
+
+      event.preventDefault()
+      handleButtonClick(button)
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [handleButtonClick])
 
   const buttons = [
     'C', '⌫', '%', '÷',
