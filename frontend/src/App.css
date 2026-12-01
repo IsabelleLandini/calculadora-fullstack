@@ -118,7 +118,7 @@
 .history-panel {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
   margin-top: 16px;
   padding: 12px;
   border-radius: 12px;
@@ -131,6 +131,25 @@
   color: #aab4b9;
   text-align: center;
   font-size: 14px;
+}
+
+.history-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-group h3 {
+  margin: 4px 2px;
+  color: #aab4b9;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.history-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .history-panel button {
@@ -158,4 +177,17 @@
 
 .history-panel button strong {
   white-space: nowrap;
+}
+
+.history-panel button span {
+  color: #aab4b9;
+}
+
+.history-panel button strong {
+  white-space: nowrap;
+}
+
+.history-panel button:focus-visible {
+  outline: 2px solid #6B4E9B;
+  outline-offset: 3px;
 }

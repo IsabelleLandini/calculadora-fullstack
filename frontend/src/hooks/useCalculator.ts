@@ -1,52 +1,38 @@
 import { useState, useEffect } from 'react'
 import type {
-  ApiOperation,
-  CalculationResponse,
-  HistoryItem,
-  Operator,
+    ApiOperation,
+    CalculationResponse,
+    HistoryItem,
+    Operator,
 } from '../types/calculator'
 import { calculate, formatNumber } from '../utils/calculator'
 import {
-  createCalculation,
-  fetchCalculations,
-  mapOperatorToApi,
+    createCalculation,
+    fetchCalculations,
+    mapOperatorToApi,
 } from '../services/api'
 
 // Converter operações da API para símbolos da calculadora
 const API_TO_SYMBOL: Record<ApiOperation, string> = {
-  soma: '+',
-  subtracao: '−',
-  multiplicacao: '×',
-  divisao: '÷',
-  porcentagem: '%',
-}
-
-// Formatar data para o padrão brasileiro
-function formatDatePtBr(isoDate: string): string {
-  const date = new Date(isoDate)
-
-  if (Number.isNaN(date.getTime())) return ''
-
-  return date.toLocaleString('pt-BR', {
-    day: '2-digit',
-    month: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
+    soma: '+',
+    subtracao: '−',
+    multiplicacao: '×',
+    divisao: '÷',
+    porcentagem: '%',
 }
 
 // Converter resposta da API para o formato da interface
 function mapApiToHistoryItem(
-  item: CalculationResponse
-): HistoryItem {
-  const symbol = API_TO_SYMBOL[item.operacao]
+    item: CalculationResponse
+    ): HistoryItem {
+    const symbol = API_TO_SYMBOL[item.operacao]
 
-  return {
-    id: item.id,
-    expression: `${formatNumber(item.numero1)} ${symbol} ${formatNumber(item.numero2)}`,
-    result: formatNumber(item.resultado),
-    dataCriacao: formatDatePtBr(item.data_criacao),
-  }
+    return {
+        id: item.id,
+        expression: `${formatNumber(item.numero1)} ${symbol} ${formatNumber(item.numero2)}`,
+        result: formatNumber(item.resultado),
+        dataCriacao: item.data_criacao,
+    }
 }
 
 export function useCalculator() {
@@ -158,7 +144,7 @@ export function useCalculator() {
                 id: savedCalculation.id,
                 expression: fullExpression,
                 result: formatted,
-                dataCriacao: formatDatePtBr(savedCalculation.data_criacao),
+                dataCriacao:  savedCalculation.data_criacao,
             },
             ...prev,
             ])
@@ -197,7 +183,7 @@ export function useCalculator() {
 
     // Calcular porcentagem
     const handlePercent = () => {
-        const currentValue = parseFloat(display)
+       const currentValue = parseFloat(display)
 
         if (Number.isNaN(currentValue)) return
 
