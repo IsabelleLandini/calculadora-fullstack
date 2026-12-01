@@ -1,8 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from database import get_db
-from schemas.calculation import CalculationCreate
+from schemas.calculation import CalculationCreate, CalculationResponse
 from services.calculation import calculate
 from repositories.calculation import create_calculation, get_calculations
 
@@ -11,7 +11,7 @@ router = APIRouter(
     tags=["Calculations"]  
 )
 
-@router.post("/")
+@router.post("/", response_model=CalculationResponse, status_code=status.HTTP_201_CREATED)
 def calculate_operation(
     calculation_data: CalculationCreate,
     db: Session = Depends(get_db)    
@@ -28,25 +28,15 @@ def calculate_operation(
             detail=str(erro)
         )
 
-    saved_calculation = create_calculation(
+    return create_calculation(
         db=db,
         calculation_data=calculation_data,
-        resultado=resultado
+        resultado=resultado,
     )
 
-    return {
-        "id": saved_calculation.id,
-        "numero1": saved_calculation.numero1,
-        "numero2": saved_calculation.numero2,
-        "operacao": saved_calculation.operacao,
-        "resultado": saved_calculation.resultado,
-        "data_criacao": saved_calculation.data_criacao    
-    }
-
-@router.get("/")
+@router.get("/", response_model=list[CalculationResponse])
 def list_calculations(
     db: Session = Depends(get_db)    
 ):
-    calculations = get_calculations(db)
 
-    return calculations
+    return get_calculations(db)

@@ -6,7 +6,7 @@ from schemas.calculation import CalculationCreate
 def create_calculation(
     db: Session,
     calculation_data: CalculationCreate,
-    resultado: float        
+    resultado: float,        
 ):
 
     db_calculation = Calculation(
@@ -23,4 +23,8 @@ def create_calculation(
     return db_calculation
 
 def get_calculations(db: Session):
-    return db.query(Calculation).all()
+    return (
+        db.query(Calculation)
+        .order_by(Calculation.data_criacao.desc(), Calculation.id.desc())
+        .all()
+    )
